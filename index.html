@@ -1,1 +1,340 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>WhiteStarUP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#070b18;
+  --panel:rgba(20,29,55,.76);
+  --blue:#51aaff;
+  --purple:#9871ff;
+  --white:#f4f7ff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Inter,Arial,sans-serif;min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-3;
+ background:
+ radial-gradient(ellipse at 50% 20%,#193d76 0%,transparent 55%),
+ radial-gradient(ellipse at 90% 75%,#38205f 0%,transparent 48%),
+ linear-gradient(160deg,#09172d,#070b18 70%);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 15% 20%,#fff 60%,transparent),
+ radial-gradient(2px 2px at 80% 30%,#7dcaff 60%,transparent),
+ radial-gradient(1px 1px at 40% 70%,#fff 60%,transparent);
+ background-size:190px 190px;
+ opacity:.45;
+}
+.gifts-bg{
+ position:fixed;inset:0;z-index:-1;overflow:hidden;
+ pointer-events:none;filter:blur(8px);opacity:.19;
+}
+.gift{
+ position:absolute;font-size:65px;
+ animation:float 9s ease-in-out infinite;
+}
+.gift:nth-child(1){top:12%;left:5%}
+.gift:nth-child(2){top:27%;right:5%;animation-delay:2s}
+.gift:nth-child(3){top:58%;left:9%;animation-delay:4s}
+.gift:nth-child(4){top:75%;right:12%;animation-delay:1s}
+.gift:nth-child(5){top:43%;left:75%;animation-delay:3s}
+.gift:nth-child(6){top:5%;left:65%;animation-delay:5s}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-8deg)}
+ 50%{transform:translateY(-22px) rotate(8deg)}
+}
+header{
+ position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 18px;
+ background:rgba(7,12,27,.76);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#76baff}
+.balance{
+ background:#182747;border:1px solid #ffffff20;
+ padding:10px 14px;border-radius:30px;font-size:13px;font-weight:800;
+}
+main{max-width:760px;margin:auto;padding:17px 15px 110px}
+.page{display:none;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{
+ position:relative;overflow:hidden;text-align:center;
+ padding:28px 18px 25px;border:1px solid #6bbaff44;
+ border-radius:25px;
+ background:linear-gradient(140deg,#172e58dd,#17143add);
+ box-shadow:0 12px 45px #327cce20;
+}
+.hero:before{
+ content:"";position:absolute;width:220px;height:220px;
+ background:#579cff;filter:blur(100px);opacity:.23;
+ left:calc(50% - 110px);top:20px;
+}
+.hero-label{font-size:10px;letter-spacing:4px;color:#8ebeff;font-weight:800}
+.star{
+ position:relative;font-size:105px;line-height:1.5;
+ filter:drop-shadow(0 0 15px #65baff) drop-shadow(0 0 35px #765aff);
+ animation:starfloat 4s ease-in-out infinite;
+}
+@keyframes starfloat{
+ 50%{transform:translateY(-9px) rotate(5deg)}
+}
+.hero h1{font-size:27px;margin:0;font-weight:900;letter-spacing:1px}
+.hero p{font-size:12px;color:#a8bce0;line-height:1.6}
+.btn{
+ border:0;border-radius:12px;padding:13px 20px;
+ color:white;font-weight:800;font-size:13px;
+ background:linear-gradient(110deg,#328fe8,#6558d9);
+ box-shadow:0 5px 20px #398bff35;cursor:pointer;
+}
+.btn:active{transform:scale(.97)}
+.section-title{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:25px 2px 13px;
+}
+.section-title h2{font-size:16px;margin:0;font-weight:900}
+.muted{color:#8799bb;font-size:11px}
+.panel{
+ background:var(--panel);border:1px solid #ffffff16;
+ border-radius:18px;padding:16px;
+ backdrop-filter:blur(15px);
+}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+ min-height:112px;padding:15px;border-radius:18px;
+ border:1px solid #ffffff20;display:flex;flex-direction:column;
+ justify-content:space-between;cursor:pointer;
+ background:linear-gradient(140deg,#214d86,#182348);
+}
+.tile:nth-child(2){background:linear-gradient(140deg,#55338e,#222047)}
+.tile:nth-child(3){background:linear-gradient(140deg,#185e75,#17294b)}
+.tile:nth-child(4){background:linear-gradient(140deg,#57417f,#242344)}
+.tile .emoji{font-size:31px}
+.tile strong{font-size:14px}
+.tile small{font-size:10px;color:#c3d4f1;margin-top:4px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case{
+ border:1px solid #ffffff20;border-radius:17px;
+ padding:15px 10px;text-align:center;
+ background:linear-gradient(145deg,#172c51,#211a46);
+}
+.case .emoji{font-size:49px}
+.case h3{font-size:13px;margin:9px 0}
+.case p{font-size:10px;color:#9eb2d6}
+nav{
+ position:fixed;z-index:20;bottom:12px;left:50%;
+ transform:translateX(-50%);
+ width:min(94%,510px);display:flex;justify-content:space-around;
+ padding:9px 5px;
+ background:rgba(9,15,31,.91);
+ border:1px solid #ffffff25;border-radius:23px;
+ backdrop-filter:blur(25px);
+ box-shadow:0 8px 35px #0009;
+}
+.nav-item{
+ flex:1;text-align:center;color:#8391ad;
+ font-size:9px;font-weight:700;cursor:pointer;padding:7px 2px;
+ border-radius:14px;
+}
+.nav-item .ico{font-size:21px;display:block;margin-bottom:4px}
+.nav-item.active{
+ color:#80c4ff;background:#24477855;
+ box-shadow:inset 0 0 0 1px #6dbaff70;
+}
+.profile-top{text-align:center;padding:25px 0}
+.avatar{
+ width:78px;height:78px;border-radius:25px;
+ margin:auto;background:linear-gradient(135deg,#62c4ff,#7052d9);
+ display:grid;place-items:center;font-size:38px;
+ box-shadow:0 0 35px #4e9eff55;
+}
+.profile-top h2{font-size:21px;margin:13px 0 5px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1b2b4d;border:1px solid #ffffff12;padding:16px;border-radius:15px}
+.stat small{color:#9db3d7;font-size:10px}
+.stat strong{display:block;font-size:22px;margin-top:8px}
+.list-row{
+ padding:16px 3px;border-bottom:1px solid #ffffff12;
+ display:flex;justify-content:space-between;font-size:13px;
+}
+.game-box{
+ border-radius:19px;padding:20px;text-align:center;
+ background:linear-gradient(145deg,#1d4680,#34205f);
+ border:1px solid #ffffff25;
+}
+.game-box .emoji{font-size:65px}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #ffffff22;background:#0d1830;color:white;
+ margin:10px 0;outline:none;
+}
+.notice{font-size:11px;color:#91a5c7;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="gifts-bg">
+ <div class="gift">🎁</div><div class="gift">🧸</div>
+ <div class="gift">🌹</div><div class="gift">💎</div>
+ <div class="gift">🎂</div><div class="gift">❤️</div>
+</div>
+
+<header>
+ <div class="logo">✦ White<span>StarUP</span></div>
+ <div class="balance">⭐ <span id="balance">0</span></div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-label">WELCOME TO THE UNIVERSE</div>
+  <div class="star">✦</div>
+  <h1>WHITESTARUP</h1>
+  <p>ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ<br>STARS • GIFTS • COLLECTIONS</p>
+  <button class="btn" onclick="showPage('profile')">МОЙ ПРОФИЛЬ →</button>
+ </div>
+
+ <div class="section-title"><h2>ТВОЙ ПРОГРЕСС</h2><span class="muted">GENESIS</span></div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between">
+   <strong>⭐ Игровые баллы</strong><strong id="points">0</strong>
+  </div>
+  <p class="muted">Демо-баланс. Не является платёжным средством.</p>
+ </div>
+
+ <div class="section-title"><h2>БЫСТРЫЙ ДОСТУП</h2><span class="muted">EXPLORE</span></div>
+ <div class="quick-grid">
+  <div class="tile" onclick="showPage('cases')"><span class="emoji">🎁</span><strong>КОЛЛЕКЦИИ</strong><small>Подарки и предметы</small></div>
+  <div class="tile" onclick="showPage('games')"><span class="emoji">🎮</span><strong>ИГРЫ</strong><small>Игровой зал</small></div>
+  <div class="tile" onclick="showPage('gifts')"><span class="emoji">💎</span><strong>GIFTS</strong><small>Призовой каталог</small></div>
+  <div class="tile" onclick="showPage('top')"><span class="emoji">🏆</span><strong>ТОП</strong><small>Турниры и рекорды</small></div>
+ </div>
+ <div class="section-title"><h2>WHITE STAR GENESIS</h2><span class="muted">#001</span></div>
+ <div class="panel" style="text-align:center">
+  <div style="font-size:55px;filter:drop-shadow(0 0 18px #65baff)">💠</div>
+  <strong>Первая коллекция</strong>
+  <p class="muted">Собирай достижения и открывай новые уровни коллекции.</p>
+ </div>
+</section>
+
+<section class="page" id="cases">
+ <div class="section-title"><h2>КОЛЛЕКЦИИ</h2><span class="muted">COLLECT</span></div>
+ <div class="case-grid">
+  <div class="case"><div class="emoji">💎</div><h3>GENESIS</h3><p>Кристальная коллекция</p></div>
+  <div class="case"><div class="emoji">🧸</div><h3>TEDDY</h3><p>Коллекционные предметы</p></div>
+  <div class="case"><div class="emoji">🌹</div><h3>ROSE</h3><p>Цветочная коллекция</p></div>
+  <div class="case"><div class="emoji">🎁</div><h3>MYSTERY</h3><p>Сюрпризы и достижения</p></div>
+ </div>
+ <p class="notice">Коллекции пока демонстрационные. Здесь появится каталог предметов с описаниями и правилами получения.</p>
+</section>
+
+<section class="page" id="games">
+ <div class="section-title"><h2>ИГРОВОЙ ЗАЛ</h2><span class="muted">PLAY</span></div>
+ <div class="case-grid">
+  <div class="case"><div class="emoji">🚀</div><h3>ROCKET</h3><p>Реакция и рекорды</p></div>
+  <div class="case"><div class="emoji">💣</div><h3>MINES</h3><p>Логическая игра</p></div>
+  <div class="case"><div class="emoji">🎰</div><h3>SLOTS</h3><p>Демо-автомат без ставок</p></div>
+  <div class="case"><div class="emoji">🎯</div><h3>SPIN</h3><p>Колесо достижений</p></div>
+ </div>
+ <p class="notice">Игры будут добавляться отдельно. Сейчас это демонстрационный каталог без денежных ставок.</p>
+</section>
+
+<section class="page" id="gifts">
+ <div class="section-title"><h2>ПРИЗОВОЙ КАТАЛОГ</h2></div>
+ <div class="panel">
+  <div style="font-size:50px;text-align:center">🎁</div>
+  <h3>TELEGRAM GIFTS</h3>
+  <p class="muted">Настоящие подарки Telegram будут доступны после подключения бота и настройки призового фонда.</p>
+  <div class="list-row"><span>🌹 Rose</span><span>Скоро</span></div>
+  <div class="list-row"><span>🧸 Teddy Bear</span><span>Скоро</span></div>
+  <div class="list-row"><span>💎 Collectible Gift</span><span>Скоро</span></div>
+ </div>
+</section>
+
+<section class="page" id="top">
+ <div class="section-title"><h2>ТУРНИРЫ</h2></div>
+ <div class="panel">
+  <div style="font-size:50px;text-align:center">🏆</div>
+  <h3>WHITE STAR CHALLENGE</h3>
+  <p class="muted">Бесплатные соревнования, таблица рекордов и призы.</p>
+  <div class="list-row"><span>Статус</span><strong>СКОРО</strong></div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <div class="profile-top">
+  <div class="avatar" id="avatar">✦</div>
+  <h2 id="username">Игрок</h2>
+  <span class="muted" id="userid">WhiteStarUP member</span>
+ </div>
+ <div class="stat-grid">
+  <div class="stat"><small>БАЛАНС ⭐</small><strong id="profileBalance">0</strong></div>
+  <div class="stat"><small>ДОСТИЖЕНИЯ</small><strong>0</strong></div>
+ </div>
+ <div class="section-title"><h2>МОЙ АККАУНТ</h2></div>
+ <div class="panel">
+  <div class="list-row"><span>🎁 Мои подарки</span><span>→</span></div>
+  <div class="list-row"><span>💎 Моя коллекция</span><span>→</span></div>
+  <div class="list-row"><span>🏆 Мои достижения</span><span>→</span></div>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <div class="nav-item active" onclick="showPage('home',this)"><span class="ico">⌂</span>ГЛАВНАЯ</div>
+ <div class="nav-item" onclick="showPage('cases',this)"><span class="ico">🎁</span>КЕЙСЫ</div>
+ <div class="nav-item" onclick="showPage('games',this)"><span class="ico">🎮</span>ИГРЫ</div>
+ <div class="nav-item" onclick="showPage('gifts',this)"><span class="ico">💎</span>GIFTS</div>
+ <div class="nav-item" onclick="showPage('profile',this)"><span class="ico">👤</span>ПРОФИЛЬ</div>
+</nav>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+ const user=tg.initDataUnsafe?.user;
+ if(user){
+  document.getElementById('username').textContent =
+   user.first_name || 'Игрок';
+  document.getElementById('userid').textContent =
+   'ID: '+user.id;
+  if(user.photo_url){
+   document.getElementById('avatar').innerHTML =
+    '<img src="'+user.photo_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:25px">';
+  }
+ }
+}
+function showPage(id,el){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+ if(el) el.classList.add('active');
+ else{
+  const index={home:0,cases:1,games:2,gifts:3,profile:4};
+  document.querySelectorAll('.nav-item')[index[id] ?? 0].classList.add('active');
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
+
